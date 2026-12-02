@@ -5,6 +5,8 @@ to see included/updated on this wiki.
 
 ## Wiki contents:
 
+- [Repairing Items](/wiki/skyblock/repairing-items)
+- [Enchanting](/wiki/skyblock/enchanting)
 - [Island Leaderboards](/wiki/skyblock/leaderboards)
 - [Power Information](/wiki/skyblock/power)
 - [Item Management Information](/wiki/skyblock/item-management)

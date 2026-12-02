@@ -1,4 +1,4 @@
-import Markdown from "react-markdown";
+import Markdown, {type Components} from "react-markdown";
 import {Link} from "react-router";
 import {ChevronRightIcon} from "lucide-react";
 import React from "react";
@@ -10,9 +10,10 @@ type MarkdownPageProps = {
     location: PageLocationProps["location"];
     children?: React.ReactNode;
     afterTitle?: React.ReactNode;
+    imageComponent?: Components["img"];
 }
 
-export function MarkdownPage({markdown, location, children, afterTitle}: MarkdownPageProps) {
+export function MarkdownPage({markdown, location, children, afterTitle, imageComponent}: MarkdownPageProps) {
     return (
         <PageShell>
                 <div className="mb-5">
@@ -25,6 +26,7 @@ export function MarkdownPage({markdown, location, children, afterTitle}: Markdow
                     <Markdown
                         remarkPlugins={[remarkGfm]}
                         components={{
+                            ...(imageComponent ? {img: imageComponent} : {}),
                             h1: ({node: _node, ...props}) => (
                                 <>
                                     <h1 {...props}/>

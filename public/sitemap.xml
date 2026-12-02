@@ -91,6 +91,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://staticstudios.net/wiki/skyblock/repairing-items</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://staticstudios.net/wiki/skyblock/enchanting</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://staticstudios.net/wiki/skyblock/leaderboards</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

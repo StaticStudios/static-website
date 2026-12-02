@@ -6,6 +6,7 @@ import {SITE_URL, type WikiCategory, type WikiPage, wikiPages} from "~/seo";
 import {PageShell} from "~/components/page-shell";
 import {PageLocation} from "~/components/markdown-page";
 import {Link} from "react-router";
+import type {Components} from "react-markdown";
 import {
     ArrowRightIcon,
     BookOpenIcon,
@@ -28,6 +29,25 @@ const markdownModules = import.meta.glob<string>("../md/wiki/**/*.md", {
     import: "default",
     eager: true,
 });
+
+const enchantingDropScreenshots = new Set([
+    "/image/md/wiki/skyblock/enchanting/drop-book-on-gear.webp",
+    "/image/md/wiki/skyblock/enchanting/drop-book-on-book.webp",
+    "/image/md/wiki/skyblock/enchanting/drop-charm-on-book.webp",
+]);
+
+const EnchantingScreenshot: NonNullable<Components["img"]> = ({node: _node, ...props}) => {
+    if (!props.src || !enchantingDropScreenshots.has(props.src)) {
+        return <img {...props}/>;
+    }
+
+    return (
+        <picture>
+            <source media="(max-width: 480px)" srcSet={props.src.replace(/\.webp$/, "-mobile.webp")}/>
+            <img {...props} className="w-full max-w-[512px]" width={512} height={233}/>
+        </picture>
+    );
+};
 
 function getWikiCategory(categorySlug: string) {
     return wikiPages.find(category => category.slug === categorySlug);
@@ -145,6 +165,7 @@ export default function WikiPage({params}: Route.ComponentProps) {
 
     const {category, page, isRootIndex, isCategoryIndex} = result;
     const isLeaderboardPage = category?.slug === "skyblock" && page.slug === "leaderboards";
+    const isEnchantingPage = category?.slug === "skyblock" && page.slug === "enchanting";
 
     if (isRootIndex || isCategoryIndex) {
         return <WikiDirectory category={isCategoryIndex ? category : undefined}/>;
@@ -154,6 +175,7 @@ export default function WikiPage({params}: Route.ComponentProps) {
         <MarkdownPage
             markdown={markdown}
             afterTitle={isLeaderboardPage ? <LeaderboardResetCountdown/> : undefined}
+            imageComponent={isEnchantingPage ? EnchantingScreenshot : undefined}
             location={[
                 {href: "/", name: "Home"},
                 {href: "/wiki", name: "Wiki"},
@@ -179,6 +201,8 @@ export default function WikiPage({params}: Route.ComponentProps) {
 }
 
 const guideIcons: Record<string, typeof BookOpenIcon> = {
+    "repairing-items": HammerIcon,
+    "enchanting": SparklesIcon,
     "leaderboards": TrophyIcon,
     "power": ZapIcon,
     "item-management": PackageIcon,
