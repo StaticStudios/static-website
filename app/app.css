@@ -199,6 +199,106 @@ body {
         @apply my-6 w-[800px] rounded-xl border border-white/10 shadow-2xl shadow-slate-950/35;
     }
 
+    .inventory-drop-figure {
+        @apply relative my-6 block max-w-full;
+        width: 512px;
+        container-type: inline-size;
+    }
+
+    .inventory-drop-figure > img {
+        @apply m-0 block h-auto w-full;
+    }
+
+    .inventory-drop-callout {
+        @apply pointer-events-none absolute inset-0;
+        --arrow-color: #ff414b;
+        --arrow-stroke: clamp(2px, 0.82cqw, 4px);
+        color: var(--arrow-color);
+    }
+
+    /* Match the top edges of the held item and target in the three shared crops. */
+    .inventory-drop-arrow {
+        @apply absolute;
+        top: 16.3%;
+        right: 37.1%;
+        width: 27.9%;
+        height: 8.6%;
+        border: var(--arrow-stroke) solid currentColor;
+        border-bottom: 0;
+        border-radius: 50% 50% 0 0 / 95% 95% 0 0;
+        transform: rotate(-11deg);
+        transform-origin: bottom right;
+        filter: drop-shadow(0 1px 1px #3b0a12);
+    }
+
+    .inventory-drop-arrow::after {
+        @apply absolute -translate-x-1/2 bg-current;
+        content: "";
+        bottom: -0.4em;
+        left: calc(var(--arrow-stroke) / -2);
+        font-size: clamp(7px, 2.15cqw, 11px);
+        width: 1em;
+        aspect-ratio: 1.15;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    @supports (clip-path: shape(from 0 0, line to 100% 100%, close)) {
+        .inventory-drop-arrow {
+            top: 12.45%;
+            right: auto;
+            left: 33.98%;
+            width: 31.25%;
+            height: 27.9%;
+            border: 0;
+            transform: none;
+            filter: drop-shadow(0 0 0.35px currentColor) drop-shadow(0 1px 1px #3b0a12);
+        }
+
+        /* Use one curved silhouette, including the head and rounded tail, to avoid seams. */
+        .inventory-drop-arrow::before {
+            @apply absolute inset-0 bg-current;
+            content: "";
+            clip-path: shape(
+                from 93.4% 42.5%,
+                curve to 9.1% 74.8% with 82.8% 14.6% / 29.4% 23.1%,
+                line to 7.3% 70.1%,
+                curve to 6.7% 71.1% with 6.75% 69.6%,
+                line to 4.25% 90%,
+                curve to 4.75% 91.3% with 4% 91.2%,
+                line to 12.9% 84.15%,
+                curve to 12.95% 82.65% with 13.45% 83.65%,
+                line to 10.9% 79.1%,
+                curve to 91.6% 46.8% with 30.6% 29.2% / 80.9% 19.2%,
+                curve to 93.4% 42.5% with 92.8% 48.6% / 94.55% 44.3%,
+                close
+            );
+        }
+
+        .inventory-drop-arrow::after {
+            content: none;
+        }
+    }
+
+    .inventory-drop-label {
+        @apply absolute top-0 flex -translate-x-1/2 flex-col items-center;
+        left: 49.7%;
+        height: 22.6%;
+        padding-top: clamp(0px, 1.7cqw - 3px, 6px);
+    }
+
+    .inventory-drop-label > span {
+        @apply shrink-0 whitespace-nowrap rounded-md border bg-slate-950 px-[0.6em] py-[0.25em] font-bold leading-tight text-white;
+        border-color: var(--arrow-color);
+        font-size: clamp(0.625rem, 2.5cqw, 0.8125rem);
+    }
+
+    .inventory-drop-label::after {
+        content: "";
+        flex: 1;
+        width: var(--arrow-stroke);
+        background-color: var(--arrow-color);
+    }
+
     button {
         cursor: pointer;
     }

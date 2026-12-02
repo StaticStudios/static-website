@@ -90,6 +90,24 @@ export const wikiPages: WikiCategory[] = [
         },
         pages: [
             {
+                slug: "repairing-items",
+                metaTitle: "How to Repair Items in Skyblock",
+                description: "Learn what happens when gear breaks, how to repair it with XP, and how to use /fix before it breaks.",
+                ogDescription: "Repair broken tools, weapons, and armor in Static Skyblock, or use /fix to restore worn gear early.",
+                date: "",
+                ogImage: "https://staticstudios.net/image/skyblock.png",
+                breadcrumbName: "Repairing Items",
+            },
+            {
+                slug: "enchanting",
+                metaTitle: "How Enchanting Works in Skyblock",
+                description: "Find enchantment books, apply and combine them in the Enchanter, and use Enchantment Charms to reach higher levels.",
+                ogDescription: "Learn how to browse enchantments and upgrade your Skyblock gear with books and Enchantment Charms.",
+                date: "",
+                ogImage: "https://staticstudios.net/image/skyblock.png",
+                breadcrumbName: "Enchanting",
+            },
+            {
                 slug: "leaderboards",
                 metaTitle: "Skyblock Island Leaderboards",
                 description: "Learn how Static Skyblock's weekly, monthly, and seasonal island-value leaderboards work, including points, resets, rewards, and eligibility.",
